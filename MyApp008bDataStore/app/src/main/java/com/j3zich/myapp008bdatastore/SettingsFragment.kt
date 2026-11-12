@@ -5,11 +5,18 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Toast
 import androidx.datastore.preferences.core.booleanPreferencesKey
+import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import androidx.fragment.app.Fragment
+import androidx.lifecycle.lifecycleScope
+import com.google.android.material.snackbar.Snackbar
 import com.j3zich.myapp008bdatastore.databinding.FragmentSettingsBinding
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 
 val Context.dataStore by preferencesDataStore(name = "gamer_profile")
 
@@ -32,7 +39,37 @@ class SettingsFragment : Fragment() {
 	override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
 		super.onViewCreated(view, savedInstanceState)
 
-		// logika TO-DO
+		viewLifecycleOwner.lifecycleScope.launch {
+			val preferences = requireContext().dataStore.data.first()
+			binding.etNickname.setText(preferences[NICKNAME_KEY] ?: "")
+			binding.switchHardcoreMode.isChecked = preferences[HARDCORE_KEY] ?: false
+		}
+
+		binding.btnSave.setOnClickListener {
+			val currentName = binding.etNickname.text.toString()
+			val currentHardcore = binding.switchHardcoreMode.isChecked
+
+			viewLifecycleOwner.lifecycleScope.launch {
+				binding.progressBar.visibility = View.VISIBLE
+				binding.btnSave.isEnabled = false
+
+				delay(3000)
+
+				requireContext().dataStore.edit { preferences ->
+					preferences[NICKNAME_KEY] = currentName
+					preferences[HARDCORE_KEY] = currentHardcore
+				}
+
+				binding.progressBar.visibility = View.INVISIBLE
+				binding.btnSave.isEnabled = true
+
+				Snackbar.make(binding.root, "Uloženo pomocí DataStore", Snackbar.LENGTH_LONG)
+					.setAction("Zpět") {
+						Toast.makeText(requireContext(), "Akce vrácena zpět!", Toast.LENGTH_SHORT).show()
+					}
+					.show()
+			}
+		}
 	}
 
 	override fun onDestroyView() {
