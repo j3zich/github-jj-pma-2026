@@ -10,6 +10,7 @@
 		android:layout_width="match_parent"
 		android:layout_height="match_parent"
 		android:background="#90CAF9"
+		android:padding="16dp"
 		android:text="Toto je Fragment A"
 		android:textSize="24sp"
 		/>
