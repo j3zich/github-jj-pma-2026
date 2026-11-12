@@ -5,9 +5,11 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.SeekBar
 import android.widget.Toast
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import androidx.fragment.app.Fragment
@@ -27,6 +29,7 @@ class SettingsFragment : Fragment() {
 
 	private val NICKNAME_KEY = stringPreferencesKey("NICKNAME")
 	private val HARDCORE_KEY = booleanPreferencesKey("HARDCORE")
+	private val AGE_KEY = intPreferencesKey("AGE")
 
 	override fun onCreateView(
 		inflater: LayoutInflater, container: ViewGroup?,
@@ -43,11 +46,13 @@ class SettingsFragment : Fragment() {
 			val preferences = requireContext().dataStore.data.first()
 			binding.etNickname.setText(preferences[NICKNAME_KEY] ?: "")
 			binding.switchHardcoreMode.isChecked = preferences[HARDCORE_KEY] ?: false
+			binding.seekBarAge.progress = preferences[AGE_KEY] ?: 0
 		}
 
 		binding.btnSave.setOnClickListener {
 			val currentName = binding.etNickname.text.toString()
 			val currentHardcore = binding.switchHardcoreMode.isChecked
+			val currentAge = binding.seekBarAge.progress
 
 			viewLifecycleOwner.lifecycleScope.launch {
 				binding.progressBar.visibility = View.VISIBLE
@@ -58,6 +63,7 @@ class SettingsFragment : Fragment() {
 				requireContext().dataStore.edit { preferences ->
 					preferences[NICKNAME_KEY] = currentName
 					preferences[HARDCORE_KEY] = currentHardcore
+					preferences[AGE_KEY] = currentAge
 				}
 
 				binding.progressBar.visibility = View.INVISIBLE
@@ -70,6 +76,16 @@ class SettingsFragment : Fragment() {
 					.show()
 			}
 		}
+
+		binding.seekBarAge.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
+			override fun onProgressChanged(seekBar: SeekBar, progress: Int, fromUser: Boolean) {
+				binding.tvAge.text = "Věk: $progress"
+			}
+
+			override fun onStartTrackingTouch(seekBar: SeekBar) {}
+
+			override fun onStopTrackingTouch(seekBar: SeekBar) {}
+		})
 	}
 
 	override fun onDestroyView() {

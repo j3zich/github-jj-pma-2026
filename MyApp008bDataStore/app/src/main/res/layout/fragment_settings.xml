@@ -28,6 +28,20 @@
 			android:hint="Zadej herní přezdívku"
 			/>
 
+		<TextView
+			android:id="@+id/tvAge"
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			android:text="Věk: 0"
+			/>
+
+		<SeekBar
+			android:id="@+id/seekBarAge"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:layout_marginBottom="16dp"
+			/>
+
 		<com.google.android.material.switchmaterial.SwitchMaterial
 			android:id="@+id/switchHardcoreMode"
 			android:layout_width="match_parent"
