@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1083874558171",
+    "project_id": "myapp010asharedtasklist",
+    "storage_bucket": "myapp010asharedtasklist.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1083874558171:android:aef4aa7044034c4b040cfe",
+        "android_client_info": {
+          "package_name": "com.j3zich.myapp010asharedtasklist"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD5euWS2grG3HttAqlzkImTFif1iQjJVDc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
