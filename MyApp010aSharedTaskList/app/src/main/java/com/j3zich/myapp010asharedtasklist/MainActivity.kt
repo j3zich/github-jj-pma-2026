@@ -1,7 +1,15 @@
 package com.j3zich.myapp010asharedtasklist
 
+import android.app.NotificationChannel
+import android.app.NotificationManager
+import android.content.pm.PackageManager
+import android.os.Build
 import android.os.Bundle
+import androidx.annotation.RequiresApi
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.app.ActivityCompat
+import androidx.core.app.NotificationCompat
+import androidx.core.app.NotificationManagerCompat
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.j3zich.myapp010asharedtasklist.databinding.ActivityMainBinding
 import com.google.firebase.Firebase
@@ -15,6 +23,8 @@ class MainActivity : AppCompatActivity() {
 	private lateinit var adapter: TaskAdapter
 
 	private val collectionName = "tasks_2026"
+	private var previousTasks: List<Task> = emptyList()
+
 
 	override fun onCreate(savedInstanceState: Bundle?) {
 		super.onCreate(savedInstanceState)
@@ -40,6 +50,8 @@ class MainActivity : AppCompatActivity() {
 			}
 		}
 
+		requestNotificationPermission()
+		createNotificationChannel()
 		listenForTasks()
 	}
 
@@ -75,10 +87,78 @@ class MainActivity : AppCompatActivity() {
 	}
 
 	private fun listenForTasks() {
-		db.collection(collectionName)
+		db.collection("tasks")
 			.addSnapshotListener { snapshots, _ ->
+
 				val taskList = snapshots?.toObjects(Task::class.java) ?: emptyList()
+
+				detectChanges(previousTasks, taskList)
+
+				previousTasks = taskList
+
 				adapter.submitList(taskList)
 			}
+	}
+
+	private fun createNotificationChannel() {
+		val channel = NotificationChannel(
+			"tasks_channel",
+			"Task Notifications",
+			NotificationManager.IMPORTANCE_DEFAULT
+		)
+
+		val manager = getSystemService(NotificationManager::class.java)
+		manager.createNotificationChannel(channel)
+	}
+
+	private fun showNotification(title: String, message: String) {
+
+		if (ActivityCompat.checkSelfPermission(
+				this,
+				android.Manifest.permission.POST_NOTIFICATIONS
+			) != PackageManager.PERMISSION_GRANTED
+		) {
+			return
+		}
+
+		val builder = NotificationCompat.Builder(this, "tasks_channel")
+			.setSmallIcon(R.drawable.ic_launcher_foreground)
+			.setContentTitle(title)
+			.setContentText(message)
+			.setPriority(NotificationCompat.PRIORITY_DEFAULT)
+
+		with(NotificationManagerCompat.from(this)) {
+			notify(System.currentTimeMillis().toInt(), builder.build())
+		}
+	}
+
+	private fun detectChanges(oldList: List<Task>, newList: List<Task>) {
+
+		newList.forEach { newTask ->
+
+			val oldTask = oldList.find { it.title == newTask.title }
+
+			if (oldTask != null && !oldTask.completed && newTask.completed) {
+				showNotification(
+					"Úkol dokončen",
+					"Úkol „${newTask.title}“ byl označen jako hotový."
+				)
+			}
+		}
+	}
+
+	@RequiresApi(Build.VERSION_CODES.TIRAMISU)
+	private fun requestNotificationPermission() {
+		if (ActivityCompat.checkSelfPermission(
+				this,
+				android.Manifest.permission.POST_NOTIFICATIONS
+			) != PackageManager.PERMISSION_GRANTED
+		) {
+			ActivityCompat.requestPermissions(
+				this,
+				arrayOf(android.Manifest.permission.POST_NOTIFICATIONS),
+				1001
+			)
+		}
 	}
 }
