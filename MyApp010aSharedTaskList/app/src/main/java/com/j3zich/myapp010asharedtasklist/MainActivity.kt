@@ -1,5 +1,6 @@
 package com.j3zich.myapp010asharedtasklist
 
+import android.app.DatePickerDialog
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.content.pm.PackageManager
@@ -15,6 +16,9 @@ import com.j3zich.myapp010asharedtasklist.databinding.ActivityMainBinding
 import com.google.firebase.Firebase
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.firestore
+import java.text.SimpleDateFormat
+import java.util.Calendar
+import java.util.Locale
 
 class MainActivity : AppCompatActivity() {
 
@@ -24,6 +28,7 @@ class MainActivity : AppCompatActivity() {
 
 	private val collectionName = "tasks_2026"
 	private var previousTasks: List<Task> = emptyList()
+	private var selectedDeadline: Long = 0L
 
 
 	override fun onCreate(savedInstanceState: Bundle?) {
@@ -42,11 +47,17 @@ class MainActivity : AppCompatActivity() {
 		binding.recyclerViewTasks.adapter = adapter
 		binding.recyclerViewTasks.layoutManager = LinearLayoutManager(this)
 
+		binding.buttonDeadline.setOnClickListener {
+			pickDeadline()
+		}
+
 		binding.buttonAdd.setOnClickListener {
 			val title = binding.inputTask.text.toString().trim()
 			if (title.isNotEmpty()) {
 				addTask(title)
 				binding.inputTask.text.clear()
+				selectedDeadline = 0L
+				binding.buttonDeadline.text = "Termín: nenastaven"
 			}
 		}
 
@@ -56,8 +67,24 @@ class MainActivity : AppCompatActivity() {
 	}
 
 	private fun addTask(title: String) {
-		val task = Task(title = title, completed = false)
+		val task = Task(title = title, completed = false, deadline = selectedDeadline)
 		db.collection(collectionName).add(task)
+	}
+
+	private fun pickDeadline() {
+		val calendar = Calendar.getInstance()
+		DatePickerDialog(
+			this,
+			{ _, year, month, day ->
+				calendar.set(year, month, day)
+				selectedDeadline = calendar.timeInMillis
+				binding.buttonDeadline.text = "Termín: " +
+					SimpleDateFormat("dd.MM.yyyy", Locale.getDefault()).format(calendar.time)
+			},
+			calendar.get(Calendar.YEAR),
+			calendar.get(Calendar.MONTH),
+			calendar.get(Calendar.DAY_OF_MONTH)
+		).show()
 	}
 
 	private fun toggleCompleted(task: Task) {

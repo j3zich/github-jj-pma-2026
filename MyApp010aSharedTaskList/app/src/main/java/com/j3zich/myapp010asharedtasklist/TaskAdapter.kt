@@ -4,6 +4,8 @@ import androidx.recyclerview.widget.RecyclerView
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import com.j3zich.myapp010asharedtasklist.databinding.ItemTaskBinding
+import java.text.SimpleDateFormat
+import java.util.Locale
 
 class TaskAdapter(
 	private var tasks: List<Task>,
@@ -25,6 +27,10 @@ class TaskAdapter(
 		val task = tasks[position]
 
 		holder.binding.textTitle.text = task.title
+
+		holder.binding.textDeadline.text = if (task.deadline > 0) {
+			SimpleDateFormat("dd.MM.yyyy", Locale.getDefault()).format(task.deadline)
+		} else ""
 
 		holder.binding.checkCompleted.setOnCheckedChangeListener(null)
 
