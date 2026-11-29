@@ -114,7 +114,7 @@ class MainActivity : AppCompatActivity() {
 	}
 
 	private fun listenForTasks() {
-		db.collection("tasks")
+		db.collection(collectionName)
 			.addSnapshotListener { snapshots, _ ->
 
 				val taskList = snapshots?.toObjects(Task::class.java) ?: emptyList()
