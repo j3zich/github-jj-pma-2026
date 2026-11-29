@@ -19,7 +19,7 @@
 			android:layout_width="wrap_content"
 			android:layout_height="wrap_content"
 			android:layout_marginBottom="12dp"
-			android:text="ID: ---"
+			tools:text="ID: 1"
 			android:textColor="@android:color/darker_gray"
 			/>
 
@@ -28,7 +28,7 @@
 			android:layout_width="match_parent"
 			android:layout_height="wrap_content"
 			android:layout_marginBottom="12dp"
-			android:hint="Upravit název"
+			android:hint="@string/edit_title_hint"
 			/>
 
 		<EditText
@@ -36,7 +36,7 @@
 			android:layout_width="match_parent"
 			android:layout_height="200dp"
 			android:layout_marginTop="12dp"
-			android:hint="Upravit obsah"
+			android:hint="@string/edit_content_hint"
 			android:inputType="textMultiLine"
 			/>
 
@@ -45,7 +45,7 @@
 			android:layout_height="wrap_content"
 			android:layout_marginTop="20dp"
 			android:layout_marginBottom="6dp"
-			android:text="Priorita"
+			android:text="@string/priority_label"
 			android:textStyle="bold"
 			/>
 
@@ -61,7 +61,7 @@
 			android:layout_width="match_parent"
 			android:layout_height="wrap_content"
 			android:layout_marginBottom="12dp"
-			android:hint="Štítek"
+			android:hint="@string/tag_hint"
 			/>
 
 		<Button
@@ -69,7 +69,7 @@
 			android:layout_width="match_parent"
 			android:layout_height="wrap_content"
 			android:layout_marginTop="20dp"
-			android:text="Uložit změny"
+			android:text="@string/save_changes"
 			/>
 	</LinearLayout>
 </ScrollView>

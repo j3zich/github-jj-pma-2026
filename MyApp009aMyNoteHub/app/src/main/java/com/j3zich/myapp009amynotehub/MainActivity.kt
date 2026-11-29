@@ -62,9 +62,9 @@ class MainActivity : AppCompatActivity() {
 			},
 			onDeleteClick = { note ->
 				AlertDialog.Builder(this)
-					.setMessage("Opravdu chcete smazat tuto poznámku?")
-					.setPositiveButton("Ano") { _, _ -> deleteNote(note) }
-					.setNegativeButton("Ne", null)
+					.setMessage(R.string.delete_confirm_message)
+					.setPositiveButton(R.string.yes) { _, _ -> deleteNote(note) }
+					.setNegativeButton(R.string.no, null)
 					.show()
 			}
 		)
@@ -72,16 +72,16 @@ class MainActivity : AppCompatActivity() {
 		binding.recyclerViewNotes.layoutManager = LinearLayoutManager(this)
 		binding.recyclerViewNotes.adapter = adapter
 
-		val priorityChoices = listOf("Vše") + PRIORITIES
+		val priorityLabels = listOf(getString(R.string.priority_all)) + resources.getStringArray(R.array.priority_labels)
 		binding.spinnerFilterPriority.adapter = ArrayAdapter(
 			this,
 			android.R.layout.simple_spinner_item,
-			priorityChoices
+			priorityLabels
 		).also { it.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item) }
 
 		binding.spinnerFilterPriority.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
 			override fun onItemSelected(parent: AdapterView<*>?, view: View?, position: Int, id: Long) {
-				selectedPriority = priorityChoices[position].let { if (it == "Vše") "" else it }
+				selectedPriority = if (position == 0) "" else PRIORITIES[position - 1]
 				refreshList()
 			}
 

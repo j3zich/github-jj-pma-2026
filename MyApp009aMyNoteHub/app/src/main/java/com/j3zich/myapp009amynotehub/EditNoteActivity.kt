@@ -30,12 +30,12 @@ class EditNoteActivity : AppCompatActivity() {
 		noteDao = NoteHubDatabaseInstance.getDatabase(this).noteDao()
 
 		noteId = intent.getIntExtra("note_id", -1)
-		binding.tvNoteId.text = "ID: $noteId"
+		binding.tvNoteId.text = getString(R.string.note_id_format, noteId)
 
 		binding.spinnerEditPriority.adapter = ArrayAdapter(
 			this,
 			android.R.layout.simple_spinner_item,
-			PRIORITIES
+			resources.getStringArray(R.array.priority_labels)
 		).also { it.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item) }
 
 		lifecycleScope.launch {
@@ -53,7 +53,7 @@ class EditNoteActivity : AppCompatActivity() {
 		binding.btnSaveChanges.setOnClickListener {
 			val updatedTitle = binding.etEditTitle.text.toString()
 			val updatedContent = binding.etEditContent.text.toString()
-			val updatedPriority = binding.spinnerEditPriority.selectedItem.toString()
+			val updatedPriority = PRIORITIES[binding.spinnerEditPriority.selectedItemPosition]
 			val updatedTag = binding.etEditTag.text.toString()
 
 			val updatedNote = Note(

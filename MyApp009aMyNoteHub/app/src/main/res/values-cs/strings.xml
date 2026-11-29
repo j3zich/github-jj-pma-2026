@@ -1,0 +1,30 @@
+<resources>
+	<string name="notes_title">Moje poznámky</string>
+	<string name="add_note">Přidat poznámku</string>
+	<string name="filter_by_tag_hint">Filtrovat podle štítku</string>
+	<string name="priority_label">Priorita</string>
+	<string name="priority_all">Vše</string>
+	<string name="note_title_hint">Název poznámky</string>
+	<string name="note_content_hint">Obsah poznámky</string>
+	<string name="tag_hint">Štítek</string>
+	<string name="save_note">Uložit poznámku</string>
+	<string name="save_changes">Uložit změny</string>
+	<string name="edit_note_desc">Upravit poznámku</string>
+	<string name="delete_note_desc">Smazat poznámku</string>
+	<string name="delete_confirm_message">Opravdu chcete smazat tuto poznámku?</string>
+	<string name="yes">Ano</string>
+	<string name="no">Ne</string>
+	<string name="fill_title_and_content">Vyplň název i obsah</string>
+	<string name="note_id_format">ID: %1$d</string>
+	<string name="note_priority_format">Priorita: %1$s</string>
+	<string name="note_tag_format">Štítek: %1$s</string>
+	<string name="no_tag">---</string>
+	<string name="edit_title_hint">Upravit název</string>
+	<string name="edit_content_hint">Upravit obsah</string>
+
+	<string-array name="priority_labels">
+		<item>Nízká</item>
+		<item>Normální</item>
+		<item>Vysoká</item>
+	</string-array>
+</resources>

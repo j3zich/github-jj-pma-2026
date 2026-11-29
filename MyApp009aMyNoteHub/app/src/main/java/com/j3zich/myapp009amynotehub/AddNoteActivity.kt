@@ -31,18 +31,18 @@ class AddNoteActivity : AppCompatActivity() {
 		binding.spinnerPriority.adapter = ArrayAdapter(
 			this,
 			android.R.layout.simple_spinner_item,
-			PRIORITIES
+			resources.getStringArray(R.array.priority_labels)
 		).also { it.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item) }
 		binding.spinnerPriority.setSelection(1)
 
 		binding.btnSaveNote.setOnClickListener {
 			val title = binding.editTextTitle.text.toString()
 			val content = binding.editTextContent.text.toString()
-			val priority = binding.spinnerPriority.selectedItem.toString()
+			val priority = PRIORITIES[binding.spinnerPriority.selectedItemPosition]
 			val tag = binding.editTextTag.text.toString()
 
 			if (title.isEmpty() || content.isEmpty()) {
-				Toast.makeText(this, "Vyplň název i obsah", Toast.LENGTH_SHORT).show()
+				Toast.makeText(this, R.string.fill_title_and_content, Toast.LENGTH_SHORT).show()
 				return@setOnClickListener
 			}
 

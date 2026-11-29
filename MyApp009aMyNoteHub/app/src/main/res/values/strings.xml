@@ -1,3 +1,32 @@
 <resources>
 	<string name="app_name">MyApp009aMyNoteHub</string>
+
+	<string name="notes_title">My notes</string>
+	<string name="add_note">Add note</string>
+	<string name="filter_by_tag_hint">Filter by tag</string>
+	<string name="priority_label">Priority</string>
+	<string name="priority_all">All</string>
+	<string name="note_title_hint">Note title</string>
+	<string name="note_content_hint">Note content</string>
+	<string name="tag_hint">Tag</string>
+	<string name="save_note">Save note</string>
+	<string name="save_changes">Save changes</string>
+	<string name="edit_note_desc">Edit note</string>
+	<string name="delete_note_desc">Delete note</string>
+	<string name="delete_confirm_message">Do you really want to delete this note?</string>
+	<string name="yes">Yes</string>
+	<string name="no">No</string>
+	<string name="fill_title_and_content">Fill in both the title and the content</string>
+	<string name="note_id_format">ID: %1$d</string>
+	<string name="note_priority_format">Priority: %1$s</string>
+	<string name="note_tag_format">Tag: %1$s</string>
+	<string name="no_tag">---</string>
+	<string name="edit_title_hint">Edit title</string>
+	<string name="edit_content_hint">Edit content</string>
+
+	<string-array name="priority_labels">
+		<item>Low</item>
+		<item>Normal</item>
+		<item>High</item>
+	</string-array>
 </resources>

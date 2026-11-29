@@ -19,7 +19,7 @@
 			android:layout_width="match_parent"
 			android:layout_height="wrap_content"
 			android:layout_marginBottom="12dp"
-			android:hint="Název poznámky"
+			android:hint="@string/note_title_hint"
 			android:inputType="textCapSentences"
 			/>
 
@@ -29,7 +29,7 @@
 			android:layout_height="200dp"
 			android:layout_marginBottom="20dp"
 			android:gravity="top"
-			android:hint="Obsah poznámky"
+			android:hint="@string/note_content_hint"
 			android:inputType="textMultiLine"
 			/>
 
@@ -37,7 +37,7 @@
 			android:layout_width="wrap_content"
 			android:layout_height="wrap_content"
 			android:layout_marginBottom="6dp"
-			android:text="Priorita"
+			android:text="@string/priority_label"
 			android:textStyle="bold"
 			/>
 
@@ -53,14 +53,14 @@
 			android:layout_width="match_parent"
 			android:layout_height="wrap_content"
 			android:layout_marginBottom="20dp"
-			android:hint="Štítek"
+			android:hint="@string/tag_hint"
 			/>
 
 		<Button
 			android:id="@+id/btnSaveNote"
 			android:layout_width="match_parent"
 			android:layout_height="wrap_content"
-			android:text="Uložit poznámku"
+			android:text="@string/save_note"
 			/>
 	</LinearLayout>
 </ScrollView>
