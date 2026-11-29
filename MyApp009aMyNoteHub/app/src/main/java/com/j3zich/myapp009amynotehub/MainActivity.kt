@@ -3,6 +3,7 @@ package com.j3zich.myapp009amynotehub
 import android.content.Intent
 import android.os.Bundle
 import androidx.activity.enableEdgeToEdge
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
@@ -51,7 +52,11 @@ class MainActivity : AppCompatActivity() {
 				startActivity(intent)
 			},
 			onDeleteClick = { note ->
-				deleteNote(note)
+				AlertDialog.Builder(this)
+					.setMessage("Opravdu chcete smazat tuto poznámku?")
+					.setPositiveButton("Ano") { _, _ -> deleteNote(note) }
+					.setNegativeButton("Ne", null)
+					.show()
 			}
 		)
 

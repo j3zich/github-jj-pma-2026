@@ -1,6 +1,7 @@
 package com.j3zich.myapp009amynotehub
 
 import android.os.Bundle
+import android.widget.ArrayAdapter
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -18,6 +19,7 @@ class EditNoteActivity : AppCompatActivity() {
 	private lateinit var binding: ActivityEditNoteBinding
 	private lateinit var noteDao: NoteDao
 	private var noteId: Int = -1
+	private val priorities = listOf("Nízká", "Normální", "Vysoká")
 
 	override fun onCreate(savedInstanceState: Bundle?) {
 		super.onCreate(savedInstanceState)
@@ -28,6 +30,13 @@ class EditNoteActivity : AppCompatActivity() {
 		noteDao = NoteHubDatabaseInstance.getDatabase(this).noteDao()
 
 		noteId = intent.getIntExtra("note_id", -1)
+		binding.tvNoteId.text = "ID: $noteId"
+
+		binding.spinnerEditPriority.adapter = ArrayAdapter(
+			this,
+			android.R.layout.simple_spinner_item,
+			priorities
+		).also { it.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item) }
 
 		lifecycleScope.launch {
 			noteDao.getAllNotes().collect { notes ->
@@ -35,6 +44,7 @@ class EditNoteActivity : AppCompatActivity() {
 				if (note != null) {
 					binding.etEditTitle.setText(note.title)
 					binding.etEditContent.setText(note.content)
+					binding.spinnerEditPriority.setSelection(priorities.indexOf(note.priority).coerceAtLeast(0))
 				}
 			}
 		}
@@ -42,11 +52,13 @@ class EditNoteActivity : AppCompatActivity() {
 		binding.btnSaveChanges.setOnClickListener {
 			val updatedTitle = binding.etEditTitle.text.toString()
 			val updatedContent = binding.etEditContent.text.toString()
+			val updatedPriority = binding.spinnerEditPriority.selectedItem.toString()
 
 			val updatedNote = Note(
 				id = noteId,
 				title = updatedTitle,
-				content = updatedContent
+				content = updatedContent,
+				priority = updatedPriority
 			)
 
 			lifecycleScope.launch(Dispatchers.IO) {

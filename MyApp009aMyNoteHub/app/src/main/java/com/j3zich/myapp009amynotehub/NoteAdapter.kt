@@ -28,6 +28,7 @@ class NoteAdapter(
 
 		holder.binding.tvNoteTitle.text = currentNote.title
 		holder.binding.tvNoteContent.text = currentNote.content
+		holder.binding.tvNotePriority.text = "Priorita: ${currentNote.priority}"
 
 		holder.binding.ivEdit.setOnClickListener {
 			onEditClick(currentNote)

@@ -35,6 +35,16 @@
 			android:text="Ukázkový obsah..."
 			android:textSize="14sp"
 			/>
+
+		<TextView
+			android:id="@+id/tvNotePriority"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:layout_marginTop="4dp"
+			android:text="Priorita: Normální"
+			android:textColor="@android:color/darker_gray"
+			android:textSize="12sp"
+			/>
 	</LinearLayout>
 
 	<ImageView

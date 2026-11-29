@@ -1,6 +1,7 @@
 package com.j3zich.myapp009amynotehub
 
 import android.os.Bundle
+import android.widget.ArrayAdapter
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
@@ -26,16 +27,25 @@ class AddNoteActivity : AppCompatActivity() {
 		val db = NoteHubDatabaseInstance.getDatabase(this)
 		val noteDao = db.noteDao()
 
+		val priorities = listOf("Nízká", "Normální", "Vysoká")
+		binding.spinnerPriority.adapter = ArrayAdapter(
+			this,
+			android.R.layout.simple_spinner_item,
+			priorities
+		).also { it.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item) }
+		binding.spinnerPriority.setSelection(1)
+
 		binding.btnSaveNote.setOnClickListener {
 			val title = binding.editTextTitle.text.toString()
 			val content = binding.editTextContent.text.toString()
+			val priority = binding.spinnerPriority.selectedItem.toString()
 
 			if (title.isEmpty() || content.isEmpty()) {
 				Toast.makeText(this, "Vyplň název i obsah", Toast.LENGTH_SHORT).show()
 				return@setOnClickListener
 			}
 
-			val note = Note(title = title, content = content)
+			val note = Note(title = title, content = content, priority = priority)
 
 			CoroutineScope(Dispatchers.IO).launch {
 				noteDao.insert(note)
