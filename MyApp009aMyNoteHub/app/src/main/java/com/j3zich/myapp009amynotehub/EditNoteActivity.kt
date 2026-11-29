@@ -10,6 +10,7 @@ import androidx.lifecycle.lifecycleScope
 import com.j3zich.myapp009amynotehub.data.Note
 import com.j3zich.myapp009amynotehub.data.NoteDao
 import com.j3zich.myapp009amynotehub.data.NoteHubDatabaseInstance
+import com.j3zich.myapp009amynotehub.data.PRIORITIES
 import com.j3zich.myapp009amynotehub.databinding.ActivityEditNoteBinding
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -19,7 +20,6 @@ class EditNoteActivity : AppCompatActivity() {
 	private lateinit var binding: ActivityEditNoteBinding
 	private lateinit var noteDao: NoteDao
 	private var noteId: Int = -1
-	private val priorities = listOf("Nízká", "Normální", "Vysoká")
 
 	override fun onCreate(savedInstanceState: Bundle?) {
 		super.onCreate(savedInstanceState)
@@ -35,7 +35,7 @@ class EditNoteActivity : AppCompatActivity() {
 		binding.spinnerEditPriority.adapter = ArrayAdapter(
 			this,
 			android.R.layout.simple_spinner_item,
-			priorities
+			PRIORITIES
 		).also { it.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item) }
 
 		lifecycleScope.launch {
@@ -45,7 +45,7 @@ class EditNoteActivity : AppCompatActivity() {
 					binding.etEditTitle.setText(note.title)
 					binding.etEditContent.setText(note.content)
 					binding.etEditTag.setText(note.tag)
-					binding.spinnerEditPriority.setSelection(priorities.indexOf(note.priority).coerceAtLeast(0))
+					binding.spinnerEditPriority.setSelection(PRIORITIES.indexOf(note.priority).coerceAtLeast(0))
 				}
 			}
 		}

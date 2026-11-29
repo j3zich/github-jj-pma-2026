@@ -9,6 +9,7 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.j3zich.myapp009amynotehub.data.Note
 import com.j3zich.myapp009amynotehub.data.NoteHubDatabaseInstance
+import com.j3zich.myapp009amynotehub.data.PRIORITIES
 import com.j3zich.myapp009amynotehub.databinding.ActivityAddNoteBinding
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -27,11 +28,10 @@ class AddNoteActivity : AppCompatActivity() {
 		val db = NoteHubDatabaseInstance.getDatabase(this)
 		val noteDao = db.noteDao()
 
-		val priorities = listOf("Nízká", "Normální", "Vysoká")
 		binding.spinnerPriority.adapter = ArrayAdapter(
 			this,
 			android.R.layout.simple_spinner_item,
-			priorities
+			PRIORITIES
 		).also { it.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item) }
 		binding.spinnerPriority.setSelection(1)
 

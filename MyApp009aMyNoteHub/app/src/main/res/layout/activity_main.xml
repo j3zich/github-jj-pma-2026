@@ -21,6 +21,21 @@
 		/>
 
 
+	<Spinner
+		android:id="@+id/spinnerFilterPriority"
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:layout_marginBottom="8dp"
+		/>
+
+	<EditText
+		android:id="@+id/editTextFilterTag"
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:hint="Filtrovat podle štítku"
+		android:layout_marginBottom="12dp"
+		/>
+
 	<androidx.recyclerview.widget.RecyclerView
 		android:id="@+id/recyclerViewNotes"
 		android:layout_width="match_parent"

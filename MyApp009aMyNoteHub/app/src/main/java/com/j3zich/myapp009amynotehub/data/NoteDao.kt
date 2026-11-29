@@ -15,6 +15,14 @@ interface NoteDao {
 	@Query("SELECT * FROM note_table ORDER BY id DESC")
 	fun getAllNotes(): Flow<List<Note>>
 
+	@Query("""
+		SELECT * FROM note_table
+		WHERE (:priority = '' OR priority = :priority)
+		  AND (:tag = '' OR tag LIKE '%' || :tag || '%')
+		ORDER BY id DESC
+	""")
+	fun filterNotes(priority: String, tag: String): Flow<List<Note>>
+
 	@Update
 	suspend fun update(note: Note)
 
