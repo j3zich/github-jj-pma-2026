@@ -16,6 +16,12 @@ object NoteHubDatabaseInstance {
 		)
 	}
 
+	private val MIGRATION_2_3 = Migration(2, 3) { connection ->
+		connection.execSQL(
+			"ALTER TABLE note_table ADD COLUMN tag TEXT NOT NULL DEFAULT ''"
+		)
+	}
+
 	fun getDatabase(context: Context): NoteHubDatabase {
 		return INSTANCE ?: synchronized(this) {
 			val instance = Room.databaseBuilder(
@@ -23,7 +29,7 @@ object NoteHubDatabaseInstance {
 				NoteHubDatabase::class.java,
 				"notehub_database"
 			)
-				.addMigrations(MIGRATION_1_2)
+				.addMigrations(MIGRATION_1_2, MIGRATION_2_3)
 				.build()
 
 			INSTANCE = instance

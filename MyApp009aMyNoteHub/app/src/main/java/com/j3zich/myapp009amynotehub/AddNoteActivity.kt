@@ -39,13 +39,14 @@ class AddNoteActivity : AppCompatActivity() {
 			val title = binding.editTextTitle.text.toString()
 			val content = binding.editTextContent.text.toString()
 			val priority = binding.spinnerPriority.selectedItem.toString()
+			val tag = binding.editTextTag.text.toString()
 
 			if (title.isEmpty() || content.isEmpty()) {
 				Toast.makeText(this, "Vyplň název i obsah", Toast.LENGTH_SHORT).show()
 				return@setOnClickListener
 			}
 
-			val note = Note(title = title, content = content, priority = priority)
+			val note = Note(title = title, content = content, priority = priority, tag = tag)
 
 			CoroutineScope(Dispatchers.IO).launch {
 				noteDao.insert(note)

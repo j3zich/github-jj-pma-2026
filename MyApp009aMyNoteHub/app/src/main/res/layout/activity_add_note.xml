@@ -48,6 +48,14 @@
 			android:layout_marginBottom="20dp"
 			/>
 
+		<EditText
+			android:id="@+id/editTextTag"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:layout_marginBottom="20dp"
+			android:hint="Štítek"
+			/>
+
 		<Button
 			android:id="@+id/btnSaveNote"
 			android:layout_width="match_parent"

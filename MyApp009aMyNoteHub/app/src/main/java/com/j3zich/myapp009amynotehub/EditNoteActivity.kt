@@ -44,6 +44,7 @@ class EditNoteActivity : AppCompatActivity() {
 				if (note != null) {
 					binding.etEditTitle.setText(note.title)
 					binding.etEditContent.setText(note.content)
+					binding.etEditTag.setText(note.tag)
 					binding.spinnerEditPriority.setSelection(priorities.indexOf(note.priority).coerceAtLeast(0))
 				}
 			}
@@ -53,12 +54,14 @@ class EditNoteActivity : AppCompatActivity() {
 			val updatedTitle = binding.etEditTitle.text.toString()
 			val updatedContent = binding.etEditContent.text.toString()
 			val updatedPriority = binding.spinnerEditPriority.selectedItem.toString()
+			val updatedTag = binding.etEditTag.text.toString()
 
 			val updatedNote = Note(
 				id = noteId,
 				title = updatedTitle,
 				content = updatedContent,
-				priority = updatedPriority
+				priority = updatedPriority,
+				tag = updatedTag
 			)
 
 			lifecycleScope.launch(Dispatchers.IO) {
