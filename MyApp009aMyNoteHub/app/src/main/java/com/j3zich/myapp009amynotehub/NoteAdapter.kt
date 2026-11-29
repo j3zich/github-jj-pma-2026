@@ -6,7 +6,10 @@ import androidx.recyclerview.widget.RecyclerView
 import com.j3zich.myapp009amynotehub.data.Note
 import com.j3zich.myapp009amynotehub.databinding.ItemNoteBinding
 
-class NoteAdapter : RecyclerView.Adapter<NoteAdapter.NoteViewHolder>() {
+class NoteAdapter(
+	private val onEditClick: (Note) -> Unit,
+	private val onDeleteClick: (Note) -> Unit
+) : RecyclerView.Adapter<NoteAdapter.NoteViewHolder>() {
 
 	private var notes: List<Note> = emptyList()
 
@@ -25,6 +28,14 @@ class NoteAdapter : RecyclerView.Adapter<NoteAdapter.NoteViewHolder>() {
 
 		holder.binding.tvNoteTitle.text = currentNote.title
 		holder.binding.tvNoteContent.text = currentNote.content
+
+		holder.binding.ivEdit.setOnClickListener {
+			onEditClick(currentNote)
+		}
+
+		holder.binding.ivDelete.setOnClickListener {
+			onDeleteClick(currentNote)
+		}
 	}
 
 	override fun getItemCount(): Int = notes.size

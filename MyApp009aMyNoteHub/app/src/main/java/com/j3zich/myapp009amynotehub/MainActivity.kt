@@ -8,14 +8,19 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.j3zich.myapp009amynotehub.data.Note
+import com.j3zich.myapp009amynotehub.data.NoteDao
 import com.j3zich.myapp009amynotehub.data.NoteHubDatabaseInstance
 import com.j3zich.myapp009amynotehub.databinding.ActivityMainBinding
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 
 class MainActivity : AppCompatActivity() {
 
 	private lateinit var binding: ActivityMainBinding
+	private lateinit var noteDao: NoteDao
+	private lateinit var adapter: NoteAdapter
 
 	override fun onCreate(savedInstanceState: Bundle?) {
 		super.onCreate(savedInstanceState)
@@ -37,17 +42,32 @@ class MainActivity : AppCompatActivity() {
 		}
 
 
-		val adapter = NoteAdapter()
+		noteDao = NoteHubDatabaseInstance.getDatabase(applicationContext).noteDao()
+
+		adapter = NoteAdapter(
+			onEditClick = { note ->
+				val intent = Intent(this, EditNoteActivity::class.java)
+				intent.putExtra("note_id", note.id)
+				startActivity(intent)
+			},
+			onDeleteClick = { note ->
+				deleteNote(note)
+			}
+		)
 
 		binding.recyclerViewNotes.layoutManager = LinearLayoutManager(this)
 		binding.recyclerViewNotes.adapter = adapter
-
-		val noteDao = NoteHubDatabaseInstance.getDatabase(applicationContext).noteDao()
 
 		lifecycleScope.launch {
 			noteDao.getAllNotes().collectLatest { notes ->
 				adapter.submitList(notes)
 			}
+		}
+	}
+
+	private fun deleteNote(note: Note) {
+		lifecycleScope.launch(Dispatchers.IO) {
+			noteDao.delete(note)
 		}
 	}
 }
