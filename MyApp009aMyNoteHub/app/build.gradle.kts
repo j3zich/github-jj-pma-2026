@@ -1,5 +1,6 @@
 plugins {
 	alias(libs.plugins.android.application)
+	alias(libs.plugins.ksp)
 }
 
 android {
@@ -30,6 +31,9 @@ android {
 		sourceCompatibility = JavaVersion.VERSION_11
 		targetCompatibility = JavaVersion.VERSION_11
 	}
+	buildFeatures {
+		viewBinding = true
+	}
 }
 
 dependencies {
@@ -41,4 +45,8 @@ dependencies {
 	testImplementation(libs.junit)
 	androidTestImplementation(libs.androidx.espresso.core)
 	androidTestImplementation(libs.androidx.junit)
+
+	val roomVersion = "3.0.3"
+	implementation("androidx.room3:room3-runtime:$roomVersion")
+	ksp("androidx.room3:room3-compiler:$roomVersion")
 }
